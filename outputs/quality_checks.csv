@@ -1,0 +1,14 @@
+check_name,value
+raw rows,524950.0
+fact rows (must equal raw),524950.0
+duplicate store-product-week keys,0.0
+sales rows with unknown store,0.0
+sales rows with unknown product,0.0
+stores with conflicting segment,2.0
+missing shelf price in source,23.0
+missing base price,185.0
+zero shelf price rows (excluded),19.0
+zero-unit rows,5.0
+rows above 5 units per visit,67.0
+unflagged discount rows,0.0
+rows with a usable baseline,470422.0

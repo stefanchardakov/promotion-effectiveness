@@ -1,0 +1,15 @@
+-- Create each measure on fact_sales.
+Units = SUM ( fact_sales[units] )
+Revenue = SUM ( fact_sales[spend] )
+
+-- Uplift uses only rows that have a baseline, so both sides cover the same weeks.
+Units With Baseline =
+    CALCULATE ( [Units], FILTER ( fact_sales, NOT ISBLANK ( fact_sales[baseline_units] ) ) )
+Baseline Units = SUM ( fact_sales[baseline_units] )
+Unit Uplift % = DIVIDE ( [Units With Baseline] - [Baseline Units], [Baseline Units] )
+
+Revenue With Baseline =
+    CALCULATE ( [Revenue], FILTER ( fact_sales, NOT ISBLANK ( fact_sales[baseline_revenue] ) ) )
+Baseline Revenue = SUM ( fact_sales[baseline_revenue] )
+Revenue Change % = DIVIDE ( [Revenue With Baseline] - [Baseline Revenue], [Baseline Revenue] )
+Incremental Revenue = [Revenue With Baseline] - [Baseline Revenue]
